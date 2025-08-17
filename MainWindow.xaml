@@ -1,0 +1,56 @@
+<Window x:Class="Test2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+        mc:Ignorable="d"
+        Title="MainWindow - Market Data" Height="450" Width="800">
+    <Grid>
+        <!-- <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Hello, WPF!" FontSize="24" HorizontalAlignment="Center" Margin="10"/>
+            <Button Content="Click Me!" Name="ClickButton" Click="ClickButton_Click" 
+                    Padding="10" Margin="10" FontSize="16"/>
+        </StackPanel> -->
+        <!-- <DataGrid ItemsSource="{Binding MarketData}" AutoGenerateColumns="True" /> -->
+        <Grid.ColumnDefinitions>
+            <!-- Column for the DataGrid -->
+            <ColumnDefinition Width="*" />
+            <!-- Column for the Graph -->
+            <ColumnDefinition Width="2*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Market Data Grid -->
+        <DataGrid Grid.Column="0" 
+                  ItemsSource="{Binding MarketData}" 
+                  SelectedItem="{Binding SelectedStock}"
+                  AutoGenerateColumns="True" 
+                  IsReadOnly="True" 
+                  Margin="10" />
+
+        <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1" Margin="10">
+            <StackPanel>
+                <!-- Stock information with selected stock context -->
+                <StackPanel DataContext="{Binding SelectedStock}">
+                    <TextBlock Text="{Binding Symbol}" 
+                               FontWeight="Bold" 
+                               FontSize="24" 
+                               HorizontalAlignment="Center" 
+                               Margin="5" />
+                    <TextBlock Text="{Binding Price, StringFormat=C}" 
+                               HorizontalAlignment="Center" 
+                               FontSize="18" />
+                </StackPanel>
+
+                <!-- The LiveCharts2 control with main ViewModel context -->
+                <lvc:CartesianChart 
+                    Series="{Binding HistoricalDataSeries}"
+                    XAxes="{Binding XAxes}"
+                    YAxes="{Binding YAxes}"
+                    Height="250" Margin="10" />
+
+            </StackPanel>
+        </Border>
+    </Grid>
+    
+</Window>
