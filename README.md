@@ -1,4 +1,4 @@
-# Test2 - WPF Application
+# WPF Application
 
 A simple WPF (Windows Presentation Foundation) application built with .NET 8.
 
